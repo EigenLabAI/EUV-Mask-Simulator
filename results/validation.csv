@@ -1,0 +1,46 @@
+group,check,value,limit,kind,pass
+multilayer,"Multilayer: recursion vs characteristic matrices (TE, TM, 4 angles)",4.071658748137585e-15,1e-09,<=,True
+multilayer,Single interface vs Fresnel (1 - n)/(1 + n),2.7755575615628914e-17,1e-14,<=,True
+multilayer,Single film vs Airy formula,2.0888836804026048e-17,1e-14,<=,True
+multilayer,Lossless quarter-wave stack vs closed form,2.220446049250313e-16,1e-12,<=,True
+multilayer,Mo/Si blank reflectance at 6° is in the published 60-75 % range (lower bound),0.7362862225416711,0.6,>=,True
+multilayer,Mo/Si blank reflectance at 6° (upper bound),0.7362862225416711,0.76,<=,True
+multilayer,"Passivity: |r| <= 1 for propagating orders (TE, TM)",0.9318951259994525,1.0,<=,True
+rcwa,"RCWA: uniform absorber layer vs planar stack (TE, TM)",2.928344767506751e-15,1e-10,<=,True
+rcwa,RCWA: empty grating layer vs blank with a vacuum round trip,6.1854469444995704e-15,1e-10,<=,True
+rcwa,"RCWA: lossless grating on a perfect mirror conserves energy (TE, TM)",6.439293542825908e-15,1e-09,<=,True
+rcwa,"RCWA: reciprocity of order efficiencies (TE, TM; orders -1, 1, 2)",3.562021826229831e-05,0.001,<=,True
+rcwa,"RCWA: 20 harmonics vs 60 (orders -1, 0, 1; TE, TM)",0.0001430787234677991,0.002,<=,True
+rcwa,"RCWA -> thin mask as the absorber thins (1 nm, wide pitch)",0.0003822549477096393,0.001,<=,True
+rcwa,RCWA -> thin mask: error falls with thickness (1 nm / 5 nm),0.27680924074767244,0.5,<=,True
+rcwa,RCWA: six stacked slabs equal one slab (vertical wall),9.499483336003775e-10,1e-06,<=,True
+rcwa,RCWA: shifting the line multiplies order m by exp(-2 pi i m s),1.9933315481438983e-14,1e-09,<=,True
+layout,Raster: rectangle area is exact on an incommensurate grid,7.771561172376096e-16,1e-12,<=,True
+layout,"Raster: polygon area error, 8x8 supersampling (6 random polygons) < 1 %",0.00021591576649537814,0.01,<=,True
+layout,GDSII 8-byte real round trip,0.0,1e-14,<=,True
+layout,GDSII write/read: polygon count,0.0,0.0,<=,True
+layout,GDSII write/read: vertex error [m] (database unit 0.1 nm),5.293955920339377e-23,5e-11,<=,True
+layout,Raster -> rectangles keeps the area,0.0,1e-12,<=,True
+thinmask,"FFT orders vs closed form (r_abs - r_clear) f sinc(p f), |p| <= 5, < 2 %",0.0020567434037580155,0.02,<=,True
+thinmask,FFT order intensities vs sinc^2 (first order),0.0016078010958291422,0.02,<=,True
+thinmask,Parseval: sum |c|^2 = mean |m|^2,0.0,1e-12,<=,True
+thinmask,Phase defect conserves reflected power,2.220446049250313e-16,1e-12,<=,True
+thinmask,Amplitude defect: zero order vs Gaussian closed form,1.3939557248355302e-15,1e-06,<=,True
+imaging,Imaging: a mask without absorber gives the clear field 1,8.759828751259136e-09,1e-06,<=,True
+imaging,Imaging: thin mask with a symmetric source has no pattern shift [m],0.0,1e-12,<=,True
+imaging,Imaging: defocus does not change the mean intensity,1.7390429896670797e-16,1e-12,<=,True
+imaging,"Imaging: order-sum (1-D) vs FFT (2-D) thin-mask image, in and out of focus",0.0007692936004094486,0.005,<=,True
+imaging,Imaging: coherent image vs direct sum of the passed orders,5.551115123125783e-17,1e-10,<=,True
+imaging,Source: dipole poles are symmetric,1.1102230246251565e-16,1e-12,<=,True
+correction,OPC: every bias inside its rule bounds (violations),0.0,0.0,<=,True
+correction,OPC: biases on the writing grid [m],0.0,1e-15,<=,True
+correction,OPC: rms EPE reduced at least 5x on a held-out pattern,28.48562418867765,5.0,>=,True
+correction,OPC: |bias| <= max_bias when the bound is active [m],1e-09,1.000001e-09,<=,True
+correction,ILT: adjoint gradient vs central finite differences (3 directions),1.0498073642925354e-09,1e-06,<=,True
+correction,"ILT: <A x, y> = <x, A^H y> for the imaging operator",1.5336316375657182e-15,1e-12,<=,True
+correction,ILT: optimiser lowers the objective (final / initial),0.08181141908599202,0.5,<=,True
+correction,ILT: printed-pattern error below the uncorrected mask (ratio),0.03723404255319149,0.5,<=,True
+contract,Engine satisfies the SolveEngine contract,1.0,1.0,>=,True
+contract,"Engine orders: reflected power below incident (rigorous, TM)",0.3406347366521853,1.0,<=,True
+contract,MaskField: scale and tile size carried through [m],0.0,1e-18,<=,True
+contract,MaskField rejects a reflection amplitude above 1,1.0,1.0,>=,True

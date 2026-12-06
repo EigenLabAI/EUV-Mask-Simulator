@@ -1,0 +1,17 @@
+# A thinner, more absorbing film (nickel): the usual route to weaker mask-3D effects.
+absorber:
+  materials: [Ni]
+  thicknesses: [32 nm]
+pattern:
+  pitch: 36 nm
+  cd: 18 nm
+layout:
+  kind: line_end
+  cd: 20 nm
+  gap: 30 nm
+  tile: 256 nm
+source:
+  shape: annular
+  sigma: 0.9
+  sigma_in: 0.5
+  n: 9

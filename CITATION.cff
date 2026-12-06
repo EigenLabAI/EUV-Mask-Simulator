@@ -1,0 +1,120 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "EUV Mask Simulator: multilayer blank, rigorous mask diffraction, mask-3D imaging effects, OPC and ILT"
+type: software
+authors:
+  - name: "CommonCapital"
+version: 0.1.0
+date-released: 2026-12-07
+license: MIT
+repository-code: "https://github.com/CommonCapital/EUV-Mask-Simulator"
+url: "https://github.com/CommonCapital/EUV-Mask-Simulator"
+keywords:
+  - extreme ultraviolet
+  - EUV lithography
+  - photomask
+  - multilayer mirror
+  - rigorous coupled-wave analysis
+  - mask 3D effects
+  - optical proximity correction
+  - inverse lithography
+  - GDSII
+abstract: >-
+  A tested Python library and interactive Streamlit app for the reflective photomask
+  of an EUV scanner. Planar reflection of the Mo/Si multilayer and absorber stacks
+  is computed with Parratt's recursion from Henke optical constants; line/space
+  topography is solved by rigorous coupled-wave analysis at the oblique chief ray
+  and compared with the thin-mask (Kirchhoff) model; an ideal projector turns the
+  diffraction orders into aerial images through focus, giving CD, pattern shift,
+  telecentricity error and best focus. The package also models phase and amplitude
+  defects, corrects layouts with edge-based OPC under mask rules and with
+  pixel-based ILT using an adjoint gradient, and exports complex field maps,
+  diffraction orders and GDSII. It is verified against closed forms, independent
+  methods and conservation laws; it is not validated against measured masks.
+references:
+  - type: article
+    title: "Formulation for stable and efficient implementation of the rigorous coupled-wave analysis of binary gratings"
+    authors:
+      - family-names: "Moharam"
+        given-names: "M. G."
+      - family-names: "Grann"
+        given-names: "E. B."
+      - family-names: "Pommet"
+        given-names: "D. A."
+      - family-names: "Gaylord"
+        given-names: "T. K."
+    journal: "Journal of the Optical Society of America A"
+    volume: 12
+    start: 1068
+    year: 1995
+    doi: "10.1364/JOSAA.12.001068"
+  - type: article
+    title: "Stable implementation of the rigorous coupled-wave analysis for surface-relief gratings: enhanced transmittance matrix approach"
+    authors:
+      - family-names: "Moharam"
+        given-names: "M. G."
+      - family-names: "Pommet"
+        given-names: "D. A."
+      - family-names: "Grann"
+        given-names: "E. B."
+      - family-names: "Gaylord"
+        given-names: "T. K."
+    journal: "Journal of the Optical Society of America A"
+    volume: 12
+    start: 1077
+    year: 1995
+    doi: "10.1364/JOSAA.12.001077"
+  - type: article
+    title: "Use of Fourier series in the analysis of discontinuous periodic structures"
+    authors:
+      - family-names: "Li"
+        given-names: "Lifeng"
+    journal: "Journal of the Optical Society of America A"
+    volume: 13
+    start: 1870
+    year: 1996
+    doi: "10.1364/JOSAA.13.001870"
+  - type: article
+    title: "Surface studies of solids by total reflection of X-rays"
+    authors:
+      - family-names: "Parratt"
+        given-names: "L. G."
+    journal: "Physical Review"
+    volume: 95
+    start: 359
+    year: 1954
+    doi: "10.1103/PhysRev.95.359"
+  - type: article
+    title: "X-ray interactions: photoabsorption, scattering, transmission, and reflection at E = 50-30,000 eV, Z = 1-92"
+    authors:
+      - family-names: "Henke"
+        given-names: "B. L."
+      - family-names: "Gullikson"
+        given-names: "E. M."
+      - family-names: "Davis"
+        given-names: "J. C."
+    journal: "Atomic Data and Nuclear Data Tables"
+    volume: 54
+    start: 181
+    year: 1993
+    doi: "10.1006/adnd.1993.1013"
+  - type: article
+    title: "Characterization and mitigation of 3D mask effects in extreme ultraviolet lithography"
+    authors:
+      - family-names: "Erdmann"
+        given-names: "Andreas"
+      - family-names: "Xu"
+        given-names: "Dongbo"
+      - family-names: "Evanschitzky"
+        given-names: "Peter"
+      - family-names: "Philipsen"
+        given-names: "Vicky"
+      - family-names: "Luong"
+        given-names: "Vu"
+      - family-names: "Hendrickx"
+        given-names: "Eric"
+    journal: "Advanced Optical Technologies"
+    volume: 6
+    start: 187
+    year: 2017
+    doi: "10.1515/aot-2017-0019"

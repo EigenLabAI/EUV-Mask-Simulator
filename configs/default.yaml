@@ -1,0 +1,52 @@
+# Illustrative EUV mask (not a product recipe). Numbers are SI unless a unit is given.
+# Pattern sizes are wafer-scale; the mask is `demag` times larger.
+blank:
+  period: 6.96 nm             # Mo/Si bilayer period
+  gamma: 0.40                 # Mo thickness / period
+  bilayers: 40
+  cap: Ru
+  cap_thickness: 2.5 nm
+absorber:
+  materials: [TaN]            # top first; optical constants from the Henke tables
+  thicknesses: [60 nm]
+  sidewall_deg: 90
+pattern:                      # line/space, solved rigorously (RCWA)
+  pitch: 44 nm
+  cd: 22 nm
+layout:                       # 2-D pattern, thin-mask model, corrected by OPC / ILT
+  kind: elbow                 # elbow | line_end | tee | isolated_line | contact_array | line_space
+  cd: 20 nm
+  arm: 140 nm
+  tile: 256 nm
+  gap: 30 nm
+  pitch: 64 nm
+  pixel: 2 nm
+optics:
+  na: 0.33
+  demag: 4
+  cra: 6 deg                  # chief-ray angle at the mask
+  wavelength: 13.5 nm
+source:
+  shape: disc                 # point | disc | annular | dipole_x | dipole_y
+  sigma: 0.5
+  sigma_in: 0.0
+  n: 9
+solver:
+  harmonics: 20               # diffraction orders kept: -20 .. 20
+  nx: 256
+  focus_range: 60 nm
+  focus_steps: 13
+opc:
+  enabled: true
+  fragment: 20 nm
+  max_bias: 6 nm
+  min_width: 8 nm
+  min_space: 8 nm
+  grid: 0.25 nm
+  gain: 0.6
+  iterations: 12
+ilt:
+  enabled: false
+  iterations: 120
+  mu_tv: 0.02
+  mu_bin: 0.02

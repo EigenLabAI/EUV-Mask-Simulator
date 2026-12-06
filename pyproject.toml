@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "euv-mask"
+version = "0.1.0"
+description = "EUV reflective photomask simulator: Mo/Si multilayer blank, absorber stacks, rigorous coupled-wave analysis of mask topography, thin-mask diffraction, defects, through-focus imaging, edge OPC, pixel ILT with an adjoint gradient, GDSII export"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "CommonCapital" }]
+requires-python = ">=3.11"
+keywords = ["euv", "lithography", "photomask", "multilayer", "rcwa", "mask 3d effects", "opc", "inverse lithography", "gdsii", "diffraction", "semiconductor", "simulation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "h5py>=3.9",
+    "pyyaml>=6",
+    "pandas>=2",
+    "pint>=0.23",
+    "periodictable>=1.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/CommonCapital/EUV-Mask-Simulator"
+Repository = "https://github.com/CommonCapital/EUV-Mask-Simulator.git"
+Issues = "https://github.com/CommonCapital/EUV-Mask-Simulator/issues"
+Changelog = "https://github.com/CommonCapital/EUV-Mask-Simulator/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/CommonCapital/EUV-Mask-Simulator#readme"
+
+[project.optional-dependencies]
+app = ["streamlit>=1.40"]
+dev = ["pytest>=8", "ruff>=0.6", "streamlit>=1.40", "pytest-playwright>=0.5"]
+
+[project.scripts]
+euv-mask = "euv_mask.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "e2e: browser end-to-end tests of the Streamlit front end (need Playwright + a browser)",
+]
+addopts = "-m 'not e2e'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+ignore = ["E731", "E741"]
